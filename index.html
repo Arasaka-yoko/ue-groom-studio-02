@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UE 毛发库 · Groom Studio 02</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="./online.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BgzuJ4Aa.css">
+    <link rel="stylesheet" href="./assets/stage.css">
+  </head>
+  <body data-phase="loading">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div id="view">
+      <canvas id="scene" aria-label="发型三维预览，可拖动旋转，滚轮缩放"></canvas>
+      <div id="cursor" hidden></div>
+    </div>
+    <main>
+      <header>
+        <div class="brand glass">
+          <b class="mark" aria-hidden="true"></b>
+          <div><strong>UE毛发库</strong><small>Groom Studio　/　02 在线版</small></div>
+        </div>
+        <div class="tools glass">
+        <div class="seg" id="theme">
+          <button data-v="light">浅色</button
+          ><button data-v="dark">深色</button>
+        </div>
+        <button id="help">使用指南</button
+        ><button class="share" title="复制在线工作台网址，个人存档不会共享">复制链接</button>
+        </div>
+      </header>
+      <div class="layout">
+        <div class="drawer-switch">
+          <button id="showAssets" aria-controls="assets" aria-expanded="false">毛发资产</button>
+          <button id="showControls" aria-controls="controls" aria-expanded="false">毛发工作台</button>
+        </div>
+        <div id="scrim" hidden></div>
+        <aside id="assets" class="glass">
+          <h2>
+            毛发资产 <span class="push"></span><span class="muted">在线</span>
+            <button class="drawer-close" aria-label="关闭毛发资产">×</button>
+          </h2>
+          <button class="primary wide" id="pick">＋　导入发块</button
+          ><input type="file" accept=".glb,.obj,.gltf,.fbx" hidden id="file" />
+          <p>FBX / GLB / OBJ · 可拖入</p>
+          <div id="local"></div>
+          <button id="projects" class="wide">本地项目与资产关联</button>
+          <h3>发型案例 <span class="push"></span><span id="styleCount">15</span></h3>
+          <div class="seg" id="filter"><button data-v="" class="on">全部</button><button data-v="atelier">改款</button><button data-v="short">短发</button><button data-v="long">长发</button><button data-v="tie">扎发</button></div>
+          <div id="samples" aria-label="H3.5 发型与改款"></div>
+          <footer id="localStatus" title="导入的模型与存档只保留在当前浏览器">在线版 · 本地解算</footer>
+          <button class="notice compact-library share">复制链接</button>
+          <a class="notice" href="./NOTICE.txt" target="_blank" rel="noopener">AnyHair 内核 · 开源声明</a>
+        </aside>
+        <section id="center">
+          <div class="top-stack">
+            <h2 class="scene-title glass">
+              <span id="name">读取发块</span>
+              <span id="status" role="status">正在载入</span>
+              <button id="reset" class="icon-btn" title="复位视角" aria-label="复位视角">
+                <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7M3 4v7h7"/></svg>
+              </button>
+              <button id="expand" class="icon-btn" title="展开预览" aria-label="展开预览" aria-pressed="false">
+                <svg viewBox="0 0 24 24"><path class="open-path" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="close-path" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+              </button>
+            </h2>
+            <div id="hud" class="scene-meta">
+              <span id="device">初始化视口</span>
+              <span><b id="tris">—</b> 面</span>
+              <span id="fps"></span>
+            </div>
+          </div>
+          <div class="dock">
+            <div id="msg" role="alert" hidden></div>
+            <div class="info">
+              <span>发丝 <b id="hairN">—</b></span>
+              <span>引导线 <b id="guides">—</b></span>
+              <span>解算 <b id="time">—</b></span>
+            </div>
+            <div class="dock-actions">
+              <div class="views glass">
+                <div id="tabs" class="seg">
+                  <button data-v="hair">发丝</button>
+                  <button data-v="guide">引导线</button>
+                  <button data-v="scalp">头皮</button>
+                  <button data-v="mesh">源模型</button>
+                </div>
+                <button id="check">检查发根</button>
+              </div>
+              <div class="forge">
+                <div id="meter" hidden>
+                  <strong></strong><i></i><small>阶段预估</small>
+                </div>
+                <button id="solve" disabled>
+                  <svg class="glint" viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M12 4c1.2 8.1 2.4 9.3 10 10.5C14.4 15.7 13.2 17 12 25 10.7 17 9.6 15.7 2 14.5 9.6 13.3 10.7 12.1 12 4Z" fill="currentColor"/>
+                    <path d="M22 1v8M18 5h8M23 19v5m-2.5-2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <span id="solveLabel">生成毛发</span>
+                  <span id="targetStrands" aria-hidden="true">20,000 根</span>
+                </button>
+              </div>
+            </div>
+            <div class="gestures">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+              拖动旋转<span></span>滚轮缩放<span></span>双击复位
+            </div>
+          </div>
+        </section>
+        <section id="controls" class="glass">
+          <h2>
+            毛发工作台<span class="push"></span
+            ><button id="defaults">恢复默认</button>
+            <button class="drawer-close" aria-label="关闭工作台">×</button>
+          </h2>
+          <div id="panes" class="seg">
+            <button data-v="make">生成</button
+            ><button data-v="edit">梳理</button
+            ><button data-v="game">游戏优化</button
+            ><button data-v="export">导出</button>
+          </div>
+          <div id="scroll">
+            <div id="make">
+              <div class="part">
+                <h4 class="generate-heading">发丝生成
+                  <label class="draft-toggle" title="选型时只显示原模型。调整参数后自动预览少量发丝，关闭后可随时查看原模型。">
+                    <span>调参预览</span><input type="checkbox" role="switch" id="livePreview" checked>
+                  </label>
+                </h4>
+                <div id="quality" class="seg wide">
+                  <button data-v="0">快速</button
+                  ><button data-v="1">标准</button
+                  ><button data-v="2">精细</button>
+                </div>
+                <section class="hair-dye" aria-label="一键换色">
+                  <div class="dye-label"><strong>一键换色</strong><span id="dyeName" aria-live="polite">模型原色</span>
+                    <button type="button" id="dyeReset" title="恢复模型原色">还原</button>
+                  </div>
+                  <div class="swatches" id="swatches" role="group" aria-label="发色色板"></div>
+                </section>
+                <div id="sliders"></div>
+<div class="pair"><label>流场精度<select id="flow"><option value="2">标准 10 mm</option><option value="3">精细 4.5 mm</option><option value="1">粗略 24 mm</option><option value="0">自动</option></select></label>
+<label>线程<select id="threads"><option value="auto">自动</option><option value="half">均衡</option><option value="max">满核</option><option value="single">单线程</option></select></label></div>
+                <div class="pair">
+                  <label
+                    >发缝<select id="part">
+                      <option>自动</option>
+                      <option>中分</option>
+                      <option>左偏分</option>
+                      <option>右偏分</option>
+                      <option>发旋</option>
+                    </select></label
+                  ><label
+                    >面朝方向<select id="front">
+                      <option>自动</option>
+                      <option>+X</option>
+                      <option>−X</option>
+                      <option>+Y</option>
+                      <option>−Y</option>
+                    </select></label
+                  >
+                </div>
+                <details>
+                  <summary>尺寸与头部约束</summary>
+                  <label
+                    >输入单位<select id="unit">
+                      <option value="1">米 · GLB 默认</option>
+                      <option value=".01">厘米 · Maya OBJ</option>
+                      <option value=".001">毫米</option>
+                    </select></label
+                  >
+                  <p id="size"></p>
+                  <button id="axis">切换向上轴</button>
+                  <button id="headPick">导入头模</button
+                  ><input
+                    id="headFile"
+                    hidden
+                    type="file"
+                    accept=".obj,.glb,.gltf"
+                  />
+                  <p id="headName">选填，与发块同单位、同坐标。</p>
+                  <button id="remove" hidden>移除头模</button>
+                </details>
+              </div>
+              <details open id="fx" class="part">
+                <summary>实时造型与物理预览</summary>
+                <p>造型和物理仅用于预览。可在 UE 导出时选择写入当前发色。</p>
+                <label class="toggle"><input type="checkbox" checked id="motion">拖动跟随 · 物理模拟</label>
+<div id="motionSliders"></div><button id="shake">甩头测试</button> <button id="still">复原</button>
+<label>发色<select id="shade">
+                    <option>模型原色</option>
+                    <option>深棕</option>
+                    <option>香槟金</option><option>自定义渐变</option><option>宝石蓝</option>
+                  </select></label
+                >
+                <div id="colors" hidden>发根 <input type="color" id="rootCol" value="#432238"> 发中 <input type="color" id="midCol" value="#aa6690"> 发梢 <input type="color" id="tipCol" value="#ffd6ab"></div>
+<div id="live"></div>
+<div class="toggles"><label><input type="checkbox" checked id="ao">环境遮蔽</label><label><input type="checkbox" checked id="cavity">缝隙阴影</label><label><input type="checkbox" id="plusGuide">叠加引导线</label><label><input type="checkbox" id="plusScalp">叠加头皮</label><label><input type="checkbox" id="plusMesh">叠加源模型</label><label><input type="checkbox" checked id="spark">星光互动</label></div>
+              </details>
+              <div class="part lesson">
+                <h4>第一次做 Groom</h4>
+                <p>
+                  选型后先查看完整模型，可旋转、缩放或直接试色。调整发丝数、粗细或蓬松度后会预览少量发丝。关闭「调参预览」可返回源模型。点击「生成毛发」才会正式解算。
+                </p>
+                <button id="next" class="wide">下一步　梳理发丝 →</button>
+              </div>
+            </div>
+            <div id="edit" hidden>
+              <div class="part">
+                <h4>曲线笔刷</h4>
+                <div class="pair" id="brush">
+                  <button data-v="orbit">旋转视角</button
+                  ><button data-v="comb">梳理</button
+                  ><button data-v="trim">修剪</button
+                  ><button data-v="thin">稀疏</button
+                  ><button data-v="line">擦发际线</button
+                  ><button data-v="fill">补回发根</button>
+                </div>
+                <p id="hint"></p>
+                <label
+                  >笔刷半径<output id="radOut">48 px</output
+                  ><input
+                    type="range"
+                    value="48"
+                    min="8"
+                    max="145"
+                    id="rad" /></label
+                ><label
+                  >强度<output id="strengthOut">65%</output
+                  ><input
+                    type="range"
+                    min="5"
+                    max="100"
+                    value="65"
+                    id="strength"
+                /></label>
+                <div class="pair">
+                  <button id="undo">撤销</button><button id="redo">重做</button>
+                </div>
+                <p id="history"></p>
+                <button id="original" class="wide">恢复原稿</button>
+                <button id="mask" class="wide">导出发根密度图 · PNG</button>
+                <p>
+                  按发根 UV
+                  统计相对密度。投影笔刷会影响背面的曲线，请先小范围试刷。
+                </p>
+              </div>
+              <div class="part">
+                <h4>头模穿插检查</h4>
+                <p id="collider"></p>
+                <button class="wide" id="addHead">选择封闭头模</button>
+                <div class="pair">
+                  <button id="scan">检测穿插</button
+                  ><button id="fix">向外修正</button>
+                </div>
+                <p id="hits">保留发根，检查其余控制点。仅用于封闭网格。</p>
+              </div>
+            </div>
+            <div id="game" hidden>
+              <div class="part">
+                <h4>发丝层级 · LOD</h4>
+                <p>
+                  按比例精简发丝与引导线。三个层级分别输出独立的 UE Groom 文件。
+                </p>
+                <label
+                  >LOD 1 保留比例<output id="ratioOut">50%</output
+                  ><input
+                    id="ratio"
+                    type="range"
+                    min="20"
+                    max="90"
+                    step="5"
+                    value="50"
+                /></label>
+                <div id="budget"></div>
+                <button class="primary wide" id="lod">打包 3 级 Groom</button>
+                <p>
+                  显示曲线数与采样点预算，不代表 GPU 耗时。需要在 UE
+                  中手动配置层级。
+                </p>
+              </div>
+              <div class="part">
+                <h4>自动发片 · Hair Cards</h4>
+                <div class="pair">
+                  <label
+                    >发片数<select id="num">
+                      <option>64</option>
+                      <option selected>128</option>
+                      <option>256</option>
+                      <option>512</option>
+                    </select></label
+                  ><label
+                    >每片分段<select id="steps">
+                      <option>6</option>
+                      <option selected>12</option>
+                      <option>20</option>
+                    </select></label
+                  >
+                </div>
+                <label
+                  >宽度倍率<output id="wideOut">1.3×</output
+                  ><input
+                    id="wide"
+                    type="range"
+                    min=".5"
+                    max="3"
+                    step=".1"
+                    value="1.3"
+                /></label>
+                <label
+                  >图集分辨率<select id="res">
+                    <option>1024</option>
+                    <option selected>2048</option>
+                    <option>4096</option>
+                  </select></label
+                >
+                <p id="tri"></p>
+                <button class="primary wide" id="bake">
+                  生成发片并下载 ZIP
+                </button>
+                <p>含 OBJ、MTL、颜色与透明度贴图。Maya 坐标系，单位厘米。</p>
+                <canvas id="atlas" hidden></canvas>
+              </div>
+            </div>
+            <div id="export" hidden>
+              <div class="part">
+                <h4>导出资产</h4>
+                <div id="target" class="seg wide">
+                  <button data-v="ue">Unreal Engine</button
+                  ><button data-v="maya">Maya</button>
+                </div>
+                <select id="format"></select>
+                <label class="toggle" id="exportDyeRow" hidden><input type="checkbox" id="exportDye"> 将当前发色写入 ABC</label>
+                <p id="tip"></p>
+                <div class="pair" id="classic" hidden>
+                  <label
+                    >最多导发<select id="cap">
+                      <option>100</option>
+                      <option selected>300</option>
+                      <option>600</option>
+                      <option value="0">全部</option>
+                    </select></label
+                  ><label
+                    >每根控制点<select id="cv">
+                      <option>8</option>
+                      <option selected>12</option>
+                      <option>16</option>
+                      <option value="0">原始</option>
+                    </select></label
+                  >
+                </div>
+                <button class="primary wide" id="save" disabled>导出</button>
+                <div class="pair">
+                  <button id="obj">头皮 OBJ</button
+                  ><button id="report">参数 JSON</button>
+                </div>
+              </div>
+              <div class="part">
+                <h4>导入步骤</h4>
+                <p id="how"></p>
+                <button class="wide" id="teach">查看完整指南</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog>
+      <h2>
+        <span id="title"></span><span class="push"></span
+        ><button id="close">关闭</button>
+      </h2>
+      <article></article>
+    </dialog>
+    <dialog id="fbx">
+      <form method="dialog">
+        <h2>选择网格</h2>
+        <p>静态姿态 · 可多选，默认按厘米读取。请检查尺寸。</p>
+        <section></section>
+        <div class="pair">
+          <button value="cancel">取消</button
+          ><button value="ok" class="primary">使用所选网格</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="library">
+      <h2>本地项目<span class="push"></span><button id="done">关闭</button></h2>
+      <article>
+        <p>
+          手动关联 UE
+          模型库的名称或编号。仅保存在这台设备的当前浏览器中。分享网址不会分享个人存档。
+        </p>
+        <label
+          >项目名称 / 资产编号<input
+            id="projectName"
+            type="text"
+            placeholder="例如　角色组 / Hair_001"
+            list="options"
+            maxlength="120" /></label
+        ><datalist id="options"></datalist>
+        <div class="pair">
+          <button id="csv">读取名称清单</button
+          ><button id="keep" class="primary">另存本地版本</button>
+        </div>
+        <input type="file" id="csvFile" accept=".csv,.txt" hidden />
+        <p id="libStatus">UTF-8 文本或 CSV，每行一项，使用前两列。</p>
+        <section id="records"></section>
+      </article>
+    </dialog>
+  </body>
+</html>

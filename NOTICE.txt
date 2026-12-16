@@ -1,0 +1,25 @@
+UE毛发库 · Groom Studio 02 Trial
+Independent derivative of AnyHair 1.0.1 by baitouwuya and contributors
+https://github.com/baitouwuya/any-hair
+Apache-2.0, see LICENSE.txt. Upstream WASM, worker, Draco loader, shaders,
+mesh loading, WebGPU renderer and Alembic / XGen export modules retained.
+New interface, project workflow, CPU preview, statistics, local server, scale and export settings.
+Changes to the UI and workflow are independent of the upstream authors. No affiliation or endorsement.
+Online edition uses on-demand downloads and local processing in the browser.
+Three.js: THREE-LICENSE.txt | Draco: DRACO-LICENSE.txt | meshoptimizer: MESHOPT-LICENSE.txt
+
+Groom Studio 02 Trial modifications
+New brush, density, FBX selection, local storage, collision, cards and LOD modules.
+Added parseObject3D export in src/meshLoader.ts, using the original scene conversion.
+three-mesh-bvh: BVH.txt | fflate: FFLATE.txt. License documents included.
+The H3.5 online edition uses the twelve original H3.5 GLB examples and thumbnails from AnyHair.
+See styles/sources.json for source URLs, file sizes, triangle counts and SHA-256 checksums.
+Local display names and categories do not change the upstream meshes. Files are loaded on selection.
+The three new local GLBs (atelier_01, atelier_02, atelier_03) are modifications of AnyHair
+H3.5 examples 03, 07 and 12 respectively. Changes include geometry, normals, albedo materials
+and new renders. Original UVs and normal and ORM maps are retained. Upstream attribution above.
+This version adds source inspection before parameter edits, a dye palette and optional ABC colour baking.
+Local draft data is computed from these meshes using the AnyHair solver. Final output is solved on request.
+Local edition (2026-12-15) adds a full-window scene with background stars, floating controls, manual solving, and adjusted camera and brush projection.
+
+All 15 model files and preview datasets for this GitHub Pages edition are served from the same website.

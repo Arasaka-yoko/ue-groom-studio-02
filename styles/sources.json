@@ -1,0 +1,110 @@
+[
+  {
+    "id": "h35_ex01",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex01.glb",
+    "sha256": "0401743b1cb897eb32894ff6edc5cdc5456400da1a98f513186b66c634c3386e",
+    "bytes": 17773160,
+    "tri": 4709330
+  },
+  {
+    "id": "h35_ex02",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex02.glb",
+    "sha256": "a37f1b34d8402f6c8de61707bbb37039f97c2597fdd4357506424e5f3ef9b5b2",
+    "bytes": 18685576,
+    "tri": 4842944
+  },
+  {
+    "id": "h35_ex03",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex03.glb",
+    "sha256": "1445af30e5851cbf186833da79e1830dc316b0ef1be9d6688d07a647c57cdd46",
+    "bytes": 17748388,
+    "tri": 4959688
+  },
+  {
+    "id": "h35_ex04",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex04.glb",
+    "sha256": "e0fa6a152f7f60bc326e105182dc9e651a6f4671606045e58bc3cabe5830b07a",
+    "bytes": 18342508,
+    "tri": 4859752
+  },
+  {
+    "id": "h35_ex05",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex05.glb",
+    "sha256": "9cca4ebe366b96a945685543691aa098f955847bad940b2033d1247dfe49bb10",
+    "bytes": 18545276,
+    "tri": 4758532
+  },
+  {
+    "id": "h35_ex06",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex06.glb",
+    "sha256": "72480b32776fdc4528dd0784f6a0c7cce69ea90ede9ced552520562c9c3ba30e",
+    "bytes": 16259684,
+    "tri": 4905502
+  },
+  {
+    "id": "h35_ex07",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex07.glb",
+    "sha256": "efb98e8f3652bb014bd8a648c925260d9356e45660c25238c8770401bd4e2dd3",
+    "bytes": 16886720,
+    "tri": 4953520
+  },
+  {
+    "id": "h35_ex08",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex08.glb",
+    "sha256": "bf4e51888a9954e68a4e152957cd6db31e83d29ff03f9ed08eb3de7d04cfb8e1",
+    "bytes": 19432132,
+    "tri": 4679540
+  },
+  {
+    "id": "h35_ex09",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex09.glb",
+    "sha256": "4e12462be3963ce80bf4129a201b21becbc971511618ba52c0d8752de122f664",
+    "bytes": 18031324,
+    "tri": 4797930
+  },
+  {
+    "id": "h35_ex10",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex10.glb",
+    "sha256": "dfdb96d8b405ab4450606d1c50f14850791d7df0d6236360c4584630c0b3bfe7",
+    "bytes": 19457452,
+    "tri": 4693232
+  },
+  {
+    "id": "h35_ex11",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex11.glb",
+    "sha256": "5ac538cd494aaa571d5f2c054bc39bf1e8e4f0b09b3fbf94e2275372c4194560",
+    "bytes": 19804396,
+    "tri": 4709400
+  },
+  {
+    "id": "h35_ex12",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex12.glb",
+    "sha256": "e99465a33613422dc1d0d18a9081fa5ac9bf0e377acb522e46b77e055392cc14",
+    "bytes": 18393556,
+    "tri": 4710524
+  },
+  {
+    "id": "atelier_01",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex03.glb",
+    "base": "h35_ex03",
+    "sha256": "382cda29cf8b89515c811b5aa1ad619f8517f2aaaaabeb2ecc4ac432bf5bc4c0",
+    "bytes": 21493788,
+    "tri": 4959688
+  },
+  {
+    "id": "atelier_02",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex07.glb",
+    "base": "h35_ex07",
+    "sha256": "ccdcc961b38370e567e60f1dc798dcef8e88afaad55370dfdd5080a6b9ac07db",
+    "bytes": 20506604,
+    "tri": 4953520
+  },
+  {
+    "id": "atelier_03",
+    "source": "https://baitouwuya.github.io/any-hair/samples/h35_ex12.glb",
+    "base": "h35_ex12",
+    "sha256": "268b81c252cbb18782557c38b6171dc86b02e986c0d3c95e8875d83bb9e50e52",
+    "bytes": 22624956,
+    "tri": 4710524
+  }
+]

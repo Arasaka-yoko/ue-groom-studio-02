@@ -1,0 +1,95 @@
+[
+  {
+    "id": "h35_ex01",
+    "name": "樱粉碎层",
+    "group": "long",
+    "subtitle": "H3.5 / 01"
+  },
+  {
+    "id": "h35_ex02",
+    "name": "浅金长鬓",
+    "group": "long",
+    "subtitle": "H3.5 / 02"
+  },
+  {
+    "id": "h35_ex03",
+    "name": "霜白长卷",
+    "group": "long",
+    "subtitle": "H3.5 / 03"
+  },
+  {
+    "id": "h35_ex04",
+    "name": "白桃短发",
+    "group": "short",
+    "subtitle": "H3.5 / 04"
+  },
+  {
+    "id": "h35_ex05",
+    "name": "浅金短发",
+    "group": "short",
+    "subtitle": "H3.5 / 05"
+  },
+  {
+    "id": "h35_ex06",
+    "name": "宝蓝卷发",
+    "group": "short",
+    "subtitle": "H3.5 / 06"
+  },
+  {
+    "id": "h35_ex07",
+    "name": "金色双马尾",
+    "group": "tie",
+    "subtitle": "H3.5 / 07"
+  },
+  {
+    "id": "h35_ex08",
+    "name": "蜜糖双辫",
+    "group": "tie",
+    "subtitle": "H3.5 / 08"
+  },
+  {
+    "id": "h35_ex09",
+    "name": "粉蓝双卷",
+    "group": "tie",
+    "subtitle": "H3.5 / 09"
+  },
+  {
+    "id": "h35_ex10",
+    "name": "银白双束",
+    "group": "tie",
+    "subtitle": "H3.5 / 10"
+  },
+  {
+    "id": "h35_ex11",
+    "name": "琥珀长卷",
+    "group": "long",
+    "subtitle": "H3.5 / 11"
+  },
+  {
+    "id": "h35_ex12",
+    "name": "橘棕侧马尾",
+    "group": "tie",
+    "subtitle": "H3.5 / 12"
+  },
+  {
+    "id": "atelier_01",
+    "name": "风吟长卷",
+    "subtitle": "改款 / 01",
+    "group": "long",
+    "base": "h35_ex03"
+  },
+  {
+    "id": "atelier_02",
+    "name": "碧潮双旋",
+    "subtitle": "改款 / 02",
+    "group": "tie",
+    "base": "h35_ex07"
+  },
+  {
+    "id": "atelier_03",
+    "name": "蜜桃外翘",
+    "subtitle": "改款 / 03",
+    "group": "short",
+    "base": "h35_ex12"
+  }
+]
