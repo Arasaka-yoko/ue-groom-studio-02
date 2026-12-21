@@ -6,8 +6,6 @@ async function isolate() {
     await navigator.serviceWorker.register('./coi-serviceworker.js', {updateViaCache:'none'})
     if (sessionStorage.getItem(key)) return false
     await navigator.serviceWorker.ready
-    sessionStorage.setItem(key,'1')
-    location.reload()
     return true
   } catch (error) {
     console.warn('无法启动浏览器隔离模式', error)
@@ -28,7 +26,29 @@ document.querySelectorAll('.share').forEach(button => {
     }
   }
 })
-if (!await Promise.race([isolate(),new Promise(resolve => setTimeout(resolve,4500,false))])) {
+// Never reload a working session after a slow service worker registration.
+if (await Promise.race([isolate(),new Promise(resolve => setTimeout(resolve,8000,false))])) {
+  sessionStorage.setItem('groom-02-isolation','1')
+  location.reload()
+} else {
   if (window.crossOriginIsolated) try { sessionStorage.removeItem('groom-02-isolation') } catch {}
-  await import('./assets/index-BWLe7H1X.js?v=atelier-1')
+  // Start the first style in parallel with renderer setup on a cold visit only.
+  if ('caches' in window) {
+    const href='./quick/atelier_01.bin'
+    caches.match(href,{cacheName:'groom-02-mesh-v1',ignoreSearch:true}).then(hit=>{
+      if (hit || document.querySelector('#modelLoad').hidden || document.querySelector('#samples .row.on')) return
+      const link=document.createElement('link')
+      Object.assign(link,{rel:'preload',as:'fetch',crossOrigin:'anonymous',href,fetchPriority:'high'})
+      document.head.append(link)
+    }).catch(()=>{})
+  }
+  try {
+    await import('./assets/index-BWLe7H1X.js?v=quick1')
+  } catch (error) {
+    console.error(error)
+    document.querySelector('#modelCaption').textContent='工作台加载失败，请重试'
+    const retry=document.querySelector('#retryModel')
+    retry.hidden=false
+    retry.onclick=()=>location.reload()
+  }
 }

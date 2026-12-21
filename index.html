@@ -5,9 +5,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>UE 毛发库 · Groom Studio 02</title>
     <link rel="icon" href="data:," />
-    <script type="module" src="./online.js"></script>
+    <link rel="modulepreload" href="./assets/index-BWLe7H1X.js?v=quick1">
+    <link rel="modulepreload" href="./assets/model-loader.js">
+    <link rel="modulepreload" href="./assets/quick-mesh.js">
+    <link rel="modulepreload" href="./assets/stage.js">
+    <link rel="modulepreload" href="./assets/hair-color.js">
+    <link rel="modulepreload" href="./assets/fast-preview.js">
+    <link rel="modulepreload" href="./assets/live-preview.js">
+    <link rel="preload" href="./quick/atelier_01.webp" as="image" fetchpriority="high">
+    <script type="module" src="./online.js?v=quick1"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BgzuJ4Aa.css">
-    <link rel="stylesheet" href="./assets/stage.css">
+    <link rel="stylesheet" href="./assets/stage.css?v=quick1">
   </head>
   <body data-phase="loading">
     <canvas id="stars" aria-hidden="true"></canvas>
@@ -54,6 +62,14 @@
           <a class="notice" href="./NOTICE.txt" target="_blank" rel="noopener">AnyHair 内核 · 开源声明</a>
         </aside>
         <section id="center">
+          <div id="modelLoad">
+            <img id="modelThumb" alt="" src="./quick/atelier_01.webp" fetchpriority="high">
+            <div class="load-caption glass">
+              <span id="modelCaption">正在启动三维视口…</span>
+              <div class="load-track"><i id="modelBar"></i></div>
+              <button type="button" id="retryModel" hidden>重新加载</button>
+            </div>
+          </div>
           <div class="top-stack">
             <h2 class="scene-title glass">
               <span id="name">读取发块</span>
@@ -69,6 +85,7 @@
               <span id="device">初始化视口</span>
               <span><b id="tris">—</b> 面</span>
               <span id="fps"></span>
+              <button id="detailMesh" hidden title="下载原始精度的模型，检查发根和细节。生成时会自动载入。">查看原模</button>
             </div>
           </div>
           <div class="dock">
@@ -124,7 +141,7 @@
             <div id="make">
               <div class="part">
                 <h4 class="generate-heading">发丝生成
-                  <label class="draft-toggle" title="选型时只显示原模型。调整参数后自动预览少量发丝，关闭后可随时查看原模型。">
+                  <label class="draft-toggle" title="选型时只显示三维模型。调整参数后自动预览少量发丝，关闭后可随时查看模型。">
                     <span>调参预览</span><input type="checkbox" role="switch" id="livePreview" checked>
                   </label>
                 </h4>
@@ -201,7 +218,7 @@
               <div class="part lesson">
                 <h4>第一次做 Groom</h4>
                 <p>
-                  选型后先查看完整模型，可旋转、缩放或直接试色。调整发丝数、粗细或蓬松度后会预览少量发丝。关闭「调参预览」可返回源模型。点击「生成毛发」才会正式解算。
+                  选型后可旋转、缩放或直接试色。点击「查看原模」可检查高清细节。调整参数后会预览少量发丝，点击「生成毛发」后自动使用高清原模解算。
                 </p>
                 <button id="next" class="wide">下一步　梳理发丝 →</button>
               </div>
